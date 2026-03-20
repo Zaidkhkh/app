@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Ghaith - Social World</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        /* خلفية الأيقونات الكثيرة جداً */
+        #bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            bottom: -150px;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-130vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            background: rgba(10, 10, 10, 0.9);
+            padding: 50px 30px;
+            border-radius: 40px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            width: 320px;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 35px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            margin: 20px 0;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .link-item:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* أيقونة الإنستقرام الملونة */
+        .insta-main i {
+            font-size: 40px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .link-item:hover i { -webkit-text-fill-color: #000; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <div class="container">
+        <h1>Zaid ghaith al khaliefeh</h1>
+        
+        <a href="https://www.instagram.com/zaidkhl_2010?igsh=ZDBnemF2c3E3cTZv" class="link-item insta-main" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        
+        <a href="#" class="link-item" target="_blank">
+            <i class="fab fa-facebook-f" style="margin-right: 12px; color: #1877F2;"></i> Facebook
+        </a>
+        
+        <a href="https://www.snapchat.com/add/zaidalkhalifeh?share_id=VZLQbupiH1Q&locale=en-GB" class="link-item" target="_blank">
+            <i class="fab fa-snapchat" style="margin-right: 12px; color: #FFFC00;"></i> Snapchat
+        </a>
+    </div>
+
+    <script>
+        const container = document.getElementById('bg-container');
+        const iconTypes = [
+            { class: 'fa-instagram', color: '#E1306C' },
+            { class: 'fa-facebook', color: '#1877F2' },
+            { class: 'fa-snapchat', color: '#FFFC00' }
+        ];
+
+        // 200 أيقونة لخلق "عاصفة" حقيقية
+        const totalIcons = 200;
+
+        for (let i = 0; i < totalIcons; i++) {
+            const iconData = iconTypes[Math.floor(Math.random() * iconTypes.length)];
+            const icon = document.createElement('i');
+            
+            icon.className = `fab ${iconData.class} floating-icon`;
+            
+            const leftPos = Math.random() * 100;
+            const delay = Math.random() * 25; 
+            const duration = 4 + Math.random() * 12; // سرعات متفاوتة
+            const size = 10 + Math.random() * 40; // أحجام متفاوتة
+            
+            icon.style.left = leftPos + '%';
+            icon.style.animationDelay = delay + 's';
+            icon.style.animationDuration = duration + 's';
+            icon.style.fontSize = size + 'px';
+            icon.style.color = iconData.color;
+
+            container.appendChild(icon);
+        }
+    </script>
+</body>
+</html>
